@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meu-projeto"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "pandas>=2.3.3",
+    "plotly>=6.6.0",
+    "pydantic>=2.12.5",
+    "ruff>=0.15.4",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.14.6",
+    "streamlit>=1.54.0",
+    "ty>=0.0.20",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ty.environment]
+python = ".venv"
+
+
+[tool.pyright]
+# Garante que o motor de tipos entenda as validações do Pydantic
+executionEnvironments = [{ root = "." }]
+typeCheckingMode = "basic"
+include = ["src", "data", "tests", "notebooks"]
+pythonVersion = "3.14"
+reportMissingTypeStubs = false
+
+
+[tool.ruff]
+# Configura o Ruff para não conflitar com a formatação do motor de tipos
+line-length = 88
+target-version = "py312"
+select = ["E", "F", "I", "N", "UP", "B", "C90", "PL"]  # + complexidade e pylint
+ignore = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "pyright>=1.1.408",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]
